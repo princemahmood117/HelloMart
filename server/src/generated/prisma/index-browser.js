@@ -152,6 +152,7 @@ exports.Prisma.OrderScalarFieldEnum = {
   email: 'email',
   location: 'location',
   status: 'status',
+  isConfirmed: 'isConfirmed',
   totalPrice: 'totalPrice',
   createdAt: 'createdAt'
 };

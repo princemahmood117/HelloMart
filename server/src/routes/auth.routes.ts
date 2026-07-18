@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { prisma } from "../lib/prisma.js";
 import { sendWelcomeEmail } from "../lib/mailer.js";
+import { AuthRequest, protect } from "../middleware/auth.js";
 
 
 const router = Router();
@@ -47,5 +48,15 @@ router.post("/logout", (_req, res) => {
   res.clearCookie("token");
   res.json({ message: "Logged out" });
 });
+
+
+
+router.get("/me", protect, async (req: AuthRequest, res) => {
+  const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
+  if (!user) return res.status(404).json({ message: "Not found" });
+  res.json({ id: user.id, fullName: user.fullName, role: user.role, photoUrl: user.photoUrl });
+});
+
+
 
 export default router;

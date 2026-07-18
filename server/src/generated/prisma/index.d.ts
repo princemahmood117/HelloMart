@@ -3608,6 +3608,7 @@ export namespace Prisma {
     email: string | null
     location: string | null
     status: $Enums.OrderStatus | null
+    isConfirmed: boolean | null
     totalPrice: number | null
     createdAt: Date | null
   }
@@ -3620,6 +3621,7 @@ export namespace Prisma {
     email: string | null
     location: string | null
     status: $Enums.OrderStatus | null
+    isConfirmed: boolean | null
     totalPrice: number | null
     createdAt: Date | null
   }
@@ -3632,6 +3634,7 @@ export namespace Prisma {
     email: number
     location: number
     status: number
+    isConfirmed: number
     totalPrice: number
     createdAt: number
     _all: number
@@ -3654,6 +3657,7 @@ export namespace Prisma {
     email?: true
     location?: true
     status?: true
+    isConfirmed?: true
     totalPrice?: true
     createdAt?: true
   }
@@ -3666,6 +3670,7 @@ export namespace Prisma {
     email?: true
     location?: true
     status?: true
+    isConfirmed?: true
     totalPrice?: true
     createdAt?: true
   }
@@ -3678,6 +3683,7 @@ export namespace Prisma {
     email?: true
     location?: true
     status?: true
+    isConfirmed?: true
     totalPrice?: true
     createdAt?: true
     _all?: true
@@ -3777,6 +3783,7 @@ export namespace Prisma {
     email: string
     location: string
     status: $Enums.OrderStatus
+    isConfirmed: boolean
     totalPrice: number
     createdAt: Date
     _count: OrderCountAggregateOutputType | null
@@ -3808,6 +3815,7 @@ export namespace Prisma {
     email?: boolean
     location?: boolean
     status?: boolean
+    isConfirmed?: boolean
     totalPrice?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -3823,6 +3831,7 @@ export namespace Prisma {
     email?: boolean
     location?: boolean
     status?: boolean
+    isConfirmed?: boolean
     totalPrice?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -3836,6 +3845,7 @@ export namespace Prisma {
     email?: boolean
     location?: boolean
     status?: boolean
+    isConfirmed?: boolean
     totalPrice?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -3849,11 +3859,12 @@ export namespace Prisma {
     email?: boolean
     location?: boolean
     status?: boolean
+    isConfirmed?: boolean
     totalPrice?: boolean
     createdAt?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "fullName" | "phone" | "email" | "location" | "status" | "totalPrice" | "createdAt", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "fullName" | "phone" | "email" | "location" | "status" | "isConfirmed" | "totalPrice" | "createdAt", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
@@ -3880,6 +3891,7 @@ export namespace Prisma {
       email: string
       location: string
       status: $Enums.OrderStatus
+      isConfirmed: boolean
       totalPrice: number
       createdAt: Date
     }, ExtArgs["result"]["order"]>
@@ -4314,6 +4326,7 @@ export namespace Prisma {
     readonly email: FieldRef<"Order", 'String'>
     readonly location: FieldRef<"Order", 'String'>
     readonly status: FieldRef<"Order", 'OrderStatus'>
+    readonly isConfirmed: FieldRef<"Order", 'Boolean'>
     readonly totalPrice: FieldRef<"Order", 'Float'>
     readonly createdAt: FieldRef<"Order", 'DateTime'>
   }
@@ -5920,6 +5933,7 @@ export namespace Prisma {
     email: 'email',
     location: 'location',
     status: 'status',
+    isConfirmed: 'isConfirmed',
     totalPrice: 'totalPrice',
     createdAt: 'createdAt'
   };
@@ -6218,6 +6232,7 @@ export namespace Prisma {
     email?: StringFilter<"Order"> | string
     location?: StringFilter<"Order"> | string
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+    isConfirmed?: BoolFilter<"Order"> | boolean
     totalPrice?: FloatFilter<"Order"> | number
     createdAt?: DateTimeFilter<"Order"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -6232,6 +6247,7 @@ export namespace Prisma {
     email?: SortOrder
     location?: SortOrder
     status?: SortOrder
+    isConfirmed?: SortOrder
     totalPrice?: SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -6249,6 +6265,7 @@ export namespace Prisma {
     email?: StringFilter<"Order"> | string
     location?: StringFilter<"Order"> | string
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+    isConfirmed?: BoolFilter<"Order"> | boolean
     totalPrice?: FloatFilter<"Order"> | number
     createdAt?: DateTimeFilter<"Order"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -6263,6 +6280,7 @@ export namespace Prisma {
     email?: SortOrder
     location?: SortOrder
     status?: SortOrder
+    isConfirmed?: SortOrder
     totalPrice?: SortOrder
     createdAt?: SortOrder
     _count?: OrderCountOrderByAggregateInput
@@ -6283,6 +6301,7 @@ export namespace Prisma {
     email?: StringWithAggregatesFilter<"Order"> | string
     location?: StringWithAggregatesFilter<"Order"> | string
     status?: EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
+    isConfirmed?: BoolWithAggregatesFilter<"Order"> | boolean
     totalPrice?: FloatWithAggregatesFilter<"Order"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
   }
@@ -6530,6 +6549,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -6544,6 +6564,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -6556,6 +6577,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -6570,6 +6592,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -6583,6 +6606,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
   }
@@ -6594,6 +6618,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6606,6 +6631,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6940,6 +6966,7 @@ export namespace Prisma {
     email?: SortOrder
     location?: SortOrder
     status?: SortOrder
+    isConfirmed?: SortOrder
     totalPrice?: SortOrder
     createdAt?: SortOrder
   }
@@ -6956,6 +6983,7 @@ export namespace Prisma {
     email?: SortOrder
     location?: SortOrder
     status?: SortOrder
+    isConfirmed?: SortOrder
     totalPrice?: SortOrder
     createdAt?: SortOrder
   }
@@ -6968,6 +6996,7 @@ export namespace Prisma {
     email?: SortOrder
     location?: SortOrder
     status?: SortOrder
+    isConfirmed?: SortOrder
     totalPrice?: SortOrder
     createdAt?: SortOrder
   }
@@ -7416,6 +7445,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
     items?: OrderItemCreateNestedManyWithoutOrderInput
@@ -7428,6 +7458,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
@@ -7470,6 +7501,7 @@ export namespace Prisma {
     email?: StringFilter<"Order"> | string
     location?: StringFilter<"Order"> | string
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+    isConfirmed?: BoolFilter<"Order"> | boolean
     totalPrice?: FloatFilter<"Order"> | number
     createdAt?: DateTimeFilter<"Order"> | Date | string
   }
@@ -7632,6 +7664,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutOrdersInput
@@ -7645,6 +7678,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
   }
@@ -7703,6 +7737,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -7716,6 +7751,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7764,6 +7800,7 @@ export namespace Prisma {
     email: string
     location: string
     status?: $Enums.OrderStatus
+    isConfirmed?: boolean
     totalPrice: number
     createdAt?: Date | string
   }
@@ -7775,6 +7812,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUpdateManyWithoutOrderNestedInput
@@ -7787,6 +7825,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
@@ -7799,6 +7838,7 @@ export namespace Prisma {
     email?: StringFieldUpdateOperationsInput | string
     location?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     totalPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

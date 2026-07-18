@@ -43,7 +43,7 @@ model User {
   email     String   @unique
   password  String
   role      Role     @default(CUSTOMER)
-  photoUrl  String   @default("https://res.cloudinary.com/demo/image/upload/default-avatar.png")
+  photoUrl  String   @default("https://i.ibb.co.com/pjm1Dqq3/user.png")
   orders    Order[]
   createdAt DateTime @default(now())
 }
@@ -72,8 +72,10 @@ model Order {
   location      String
   status        OrderStatus @default(PENDING)
   items         OrderItem[]
+  isConfirmed Boolean @default(false)
   totalPrice    Float
   createdAt     DateTime    @default(now())
+  
 }
 
 model OrderItem {
