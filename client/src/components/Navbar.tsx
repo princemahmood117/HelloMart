@@ -92,7 +92,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-semibold text-lg">
           <Image src="/logo.svg" alt="logo" width={32} height={32} />
-          Glow Cosmetics
+          Hello Mart
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
@@ -111,7 +111,7 @@ export default function Navbar() {
                 className="flex items-center gap-1"
               >
                 <Image
-                  src={user.photoUrl || "/default-avatar.png"}
+                  src={user?.photoUrl || "../../public/user-logo.png"}
                   alt="profile"
                   width={36}
                   height={36}

@@ -174,6 +174,7 @@ export default function AdminOrdersPage() {
             <tr>
               <th className="p-3">Order ID</th>
               <th className="p-3">Customer</th>
+              <th className="p-3">Locatoin</th>
               <th className="p-3">Products</th>
               <th className="p-3">Total</th>
               <th className="p-3">Status</th>
@@ -186,7 +187,10 @@ export default function AdminOrdersPage() {
                 <td className="p-3 text-xs text-gray-500">{order.id.slice(0, 8)}</td>
                 <td className="p-3">
                   <p className="font-medium">{order.fullName}</p>
-                  <p className="text-xs text-gray-500">{order.phone}</p>
+                  <p className="text-xs text-gray-500">Phone: {order.phone}</p>
+                </td>
+                <td className="p-3">
+                  <p className="font-medium">{order.location}</p>                  
                 </td>
                 <td className="p-3">
                   {order.items.map((item: any) => (

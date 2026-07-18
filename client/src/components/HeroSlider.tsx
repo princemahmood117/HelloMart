@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 
 const slides = [
-  { id: 1, img: "/slide1.jpg", title: "New Arrivals" },
-  { id: 2, img: "/slide2.jpg", title: "Best Sellers" },
-  { id: 3, img: "/slide3.jpg", title: "Summer Glow" },
+  { id: 1, img: "/slide1.png", title: "New Arrivals" },
+  { id: 2, img: "/slide2.png", title: "Best Sellers" },
+  { id: 3, img: "/image30.png", title: "Summer Glow" },
 ];
 
 export default function HeroSlider() {
@@ -19,7 +19,8 @@ export default function HeroSlider() {
   }, []);
 
   return (
-    <div className="relative w-full h-[70vh] overflow-hidden">
+    // <div className="relative w-full h-[55vh] md:h-[70vh] lg:h-[80vh] overflow-hidden">
+    <div className="relative w-full h-[60vh] overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.div
           key={slides[index].id}
@@ -29,7 +30,7 @@ export default function HeroSlider() {
           transition={{ duration: 0.8, ease: "easeInOut" }}
           className="absolute inset-0"
         >
-          <Image src={slides[index].img} alt={slides[index].title} fill className="object-cover" priority />
+          <Image src={slides[index].img} alt={slides[index].title} fill className=" object-cover object-center md:object-top lg:object-center" priority />
           <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
             <h1 className="text-white text-4xl md:text-6xl font-bold">{slides[index].title}</h1>
           </div>
