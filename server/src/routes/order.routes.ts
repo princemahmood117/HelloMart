@@ -63,9 +63,9 @@ router.get("/mine", protect, async (req: AuthRequest, res) => {
 
 
 router.delete("/:id", protect, async (req: AuthRequest, res) => {
-  const order = await prisma.order.findUnique({ where: { id: req.params.id } });
+  const order = await prisma.order.findUnique({ where: { id: req.params.id as string } });
   if (!order || order.userId !== req.user!.id) return res.status(403).json({ message: "Not allowed" });
-  const updated = await prisma.order.update({ where: { id: req.params.id }, data: { status: "CANCELLED" } });
+  const updated = await prisma.order.update({ where: { id: req.params.id as string }, data: { status: "CANCELLED" } });
   res.json(updated);
 });
 
