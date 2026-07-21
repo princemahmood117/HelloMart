@@ -34,18 +34,30 @@ router.post("/login", async (req, res) => {
     expiresIn: process.env.JWT_EXPIRES_IN as any,
   });
 
+  // res.cookie("token", token, {
+  //   httpOnly: true,
+  //   secure: process.env.NODE_ENV === "production",
+  //   sameSite: "lax",
+  //   maxAge: 7 * 24 * 60 * 60 * 1000,
+  // });
+
   res.cookie("token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
+  httpOnly: true,
+  secure: true,          // must be true in production (HTTPS only)
+  sameSite: "none",      // required for cross-domain cookies
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
 
   res.json({ id: user.id, fullName: user.fullName, role: user.role, photoUrl: user.photoUrl });
 });
 
+// router.post("/logout", (_req, res) => {
+//   res.clearCookie("token");
+//   res.json({ message: "Logged out" });
+// });
+
 router.post("/logout", (_req, res) => {
-  res.clearCookie("token");
+  res.clearCookie("token", { secure: true, sameSite: "none" });
   res.json({ message: "Logged out" });
 });
 
