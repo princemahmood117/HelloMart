@@ -41,7 +41,7 @@
 ---
 
 ### 📢 All Products Page
-![All Products Page](https://ibb.co.com/vxygfQ5v)
+![All Products Page](https://i.ibb.co.com/Y7nYJy9T/all-Products.png)
 
 > Users can browse and view product details to order.
 
