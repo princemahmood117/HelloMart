@@ -10,6 +10,10 @@ import adminRoutes from "./routes/admin.routes.js";
 dotenv.config();
 const app = express();
 
+app.get('/',(req,res) => {
+    res.status(200).send("Awake")
+})
+
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
