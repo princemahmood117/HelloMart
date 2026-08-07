@@ -1,7 +1,7 @@
-# 🩸 HelloMart – Online Cosmetics Purchase Platform
+# HelloMart – Online Cosmetics Purchase Platform
 
-🚨 Finding blood during emergencies can be stressful and time-sensitive.  
-**HelloMart** is a cosmetics purchase platform built using the PERN (PostgreSQL, Express, React(Next.js), Node.js) stack to connect blood donors and recipients instantly.
+🚨 Doesn't it feels good to order cosmetics online with the Cash-on-Delivery option?  
+**Hello Mart** is a cosmetics purchase platform built using the PERN (PostgreSQL, Express, React(Next.js), Node.js) stack to deliver a secure, risk-free shopping experience by combining seamless state management, real-time inventory tracking, and hassle-free Cash-on-Delivery payment processing
 
 ---
 
@@ -44,6 +44,12 @@
 ![All Products Page](https://i.ibb.co.com/6RNGvB3t/view-all.png)
 
 > Users can browse and view product details to order.
+---
+
+### 📢 Product Details Page
+![All Products Page](https://i.ibb.co.com/Z18HyFWj/product-Details.png)
+
+> Product details page with the image maginifier feature for zoomed-in image
 
 ---
 
