@@ -1,13 +1,13 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
 import { api } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 import OrderModal from "@/components/OrderModal";
-
+import ImageMagnifier from "@/components/ImageMagnifier";
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -27,26 +27,18 @@ export default function ProductDetails() {
   if (!product) return null;
 
   return (
-    <div className="container max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-10">
-      <div>
-        <div className="relative w-full h-96 rounded-xl overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={mainImg}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="absolute inset-0"
+    <div className="container max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-10">
+      <div>        
+        <ImageMagnifier src={mainImg} alt={product.name} />
+
+        <div className="flex gap-1 md:gap-3 mt-4 ml-20 md:ml-34">
+          {product.images.slice(0, 4).map((img: string) => (
+            <button
+              key={img}
+              onClick={() => setMainImg(img)}
+              className="relative w-24 h-24 rounded-lg overflow-hidden shadow-md bg-gray-50 cursor-pointer"
             >
-              <Image src={mainImg} alt={product.name} fill className="object-cover" />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-        <div className="flex gap-3 mt-4">
-          {product.images.slice(1, 4).map((img: string) => (
-            <button key={img} onClick={() => setMainImg(img)} className="relative w-20 h-20 rounded-lg overflow-hidden shadow-md">
-              <Image src={img} alt="sub" fill className="object-cover" />
+              <Image src={img} alt="sub" fill className="object-contain" />
             </button>
           ))}
         </div>
@@ -64,7 +56,12 @@ export default function ProductDetails() {
           <button onClick={() => setQty((q) => q + 1)} className="w-8 h-8 border rounded-full">+</button>
         </div>
 
-        <p className="text-2xl font-bold">${(product.price * qty).toFixed(2)}</p>
+        <div className="space-y-1">
+          <p className="text-lg text-gray-400 line-through">৳{(product.price * qty).toFixed(2)}</p>
+          <p className="text-2xl font-bold">৳{(product.offerPrice * qty).toFixed(2)}</p>
+        </div>
+
+        <p className="text-sm text-gray-500">Net Weight: {product.netWeight}</p>
 
         <ul className="list-disc pl-5 text-sm text-gray-600">
           {product.benefits.map((b: string, i: number) => <li key={i}>{b}</li>)}
@@ -72,14 +69,14 @@ export default function ProductDetails() {
 
         <button
           onClick={() => (user ? setShowModal(true) : (window.location.href = "/login"))}
-          className="w-full bg-brand-pink text-white py-3 rounded-full font-medium"
+          className="w-full bg-linear-to-r from-gray-800 to-red-700 hover:from-red-900 hover:to-black transition duration-300 cursor-pointer text-white py-3 rounded-full font-medium"
         >
           Order Now
         </button>
       </div>
 
       {showModal && (
-        <OrderModal product={product} qty={qty} onClose={() => setShowModal(false)} />
+        <OrderModal product={{ ...product, price: product.offerPrice }} qty={qty} onClose={() => setShowModal(false)} />
       )}
     </div>
   );

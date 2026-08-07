@@ -1,67 +1,3 @@
-// "use client";
-
-// import Link from "next/link";
-// import Image from "next/image";
-// import { useState } from "react";
-// import { Menu, X, ShoppingCart } from "lucide-react";
-// import { useAuthStore } from "@/store/authStore";
-
-// export default function Navbar() {
-//   const [open, setOpen] = useState(false);
-//   const user = useAuthStore((s) => s.user);
-
-//   return (
-//     <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
-//       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
-//         <Link href="/" className="flex items-center gap-2 font-semibold text-lg">
-//           <Image src="/logo.svg" alt="logo" width={32} height={32} />
-//           Glow Cosmetics
-//         </Link>
-
-//         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-//           <Link href="/products">Products</Link>
-//           <Link href="/about">About Us</Link>
-//           {!user && <Link href="/login">Login</Link>}
-//         </div>
-
-//         <div className="hidden md:flex items-center gap-4">
-//           {user && (
-//             <>
-//               <Link href="/cart"><ShoppingCart className="w-5 h-5" /></Link>
-//               <Image src={user.photoUrl} alt="profile" width={36} height={36} className="rounded-full" />
-//             </>
-//           )}
-//         </div>
-
-//         <button className="md:hidden" onClick={() => setOpen(!open)}>
-//           {open ? <X /> : <Menu />}
-//         </button>
-//       </div>
-
-//       {open && (
-//         <div className="md:hidden flex flex-col gap-4 px-4 pb-4 text-sm font-medium">
-//           <Link href="/products" onClick={() => setOpen(false)}>Products</Link>
-//           <Link href="/about" onClick={() => setOpen(false)}>About Us</Link>
-//           {!user && <Link href="/login" onClick={() => setOpen(false)}>Login</Link>}
-//           {user && <Link href="/cart" onClick={() => setOpen(false)}>Cart</Link>}
-//         </div>
-//       )}
-//     </nav>
-//   );
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 "use client";
 
@@ -89,10 +25,12 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-1">
         <Link href="/" className="flex items-center gap-2 font-semibold text-lg">
-          <Image src="/logo.svg" alt="logo" width={32} height={32} />
-          Hello Mart
+          <div>
+            <Image src="/removedBg.png" alt="logo" width={60} height={60} />
+          </div>
+          <h1 className="font-bold text-xxl md:text-2xl bg-gradient-to-r from-gray-800 to-red-700 bg-clip-text text-transparent">Hello Mart</h1>
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">

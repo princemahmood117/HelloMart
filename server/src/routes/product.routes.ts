@@ -39,37 +39,81 @@ router.get("/:id", async (req, res) => {
   res.json(product);
 });
 
+
+
 router.post("/", protect, adminOnly, upload.array("images", 4), async (req, res) => {
   const files = req.files as Express.Multer.File[];
-  const { name, brand, description, price, quantity, benefits } = req.body;
+  // const { name, brand, description, price, quantity, benefits } = req.body;
+  const { name, brand, description, netWeight, price, offerPrice, quantity, benefits } = req.body;
 
   const product = await prisma.product.create({
+    // PREVIOUS DATA
+    // data: {
+    //   name,
+    //   brand,
+    //   description,
+    //   price: Number(price),
+    //   quantity: Number(quantity),
+    //   images: files.map((f) => f.path),
+    //   benefits: Array.isArray(benefits) ? benefits : [benefits],
+    //   inStock: Number(quantity) > 0,
+    // },
+
+    // NEW DATA
     data: {
       name,
       brand,
       description,
+      netWeight,
       price: Number(price),
+      offerPrice: Number(offerPrice),
       quantity: Number(quantity),
       images: files.map((f) => f.path),
       benefits: Array.isArray(benefits) ? benefits : [benefits],
       inStock: Number(quantity) > 0,
     },
+    
   });
   res.status(201).json(product);
 });
 
+
+
+// router.put("/:id", protect, adminOnly, upload.array("images", 4), async (req, res) => {
+//   const files = req.files as Express.Multer.File[];
+//   const { name, brand, description, price, quantity, benefits } = req.body;
+
+//   const data: any = { name, brand, description, price: Number(price), quantity: Number(quantity) };
+//   data.inStock = Number(quantity) > 0;
+//   if (benefits) data.benefits = Array.isArray(benefits) ? benefits : [benefits];
+//   if (files?.length) data.images = files.map((f) => f.path);
+
+//   const product = await prisma.product.update({ where: { id: req.params.id as string }, data });
+//   res.json(product);
+// });
+
+
 router.put("/:id", protect, adminOnly, upload.array("images", 4), async (req, res) => {
   const files = req.files as Express.Multer.File[];
-  const { name, brand, description, price, quantity, benefits } = req.body;
+  const { name, brand, description, netWeight, price, offerPrice, quantity, benefits } = req.body;
 
-  const data: any = { name, brand, description, price: Number(price), quantity: Number(quantity) };
+  const data: any = {
+    name,
+    brand,
+    description,
+    netWeight,
+    price: Number(price),
+    offerPrice: Number(offerPrice),
+    quantity: Number(quantity),
+  };
   data.inStock = Number(quantity) > 0;
   if (benefits) data.benefits = Array.isArray(benefits) ? benefits : [benefits];
   if (files?.length) data.images = files.map((f) => f.path);
 
-  const product = await prisma.product.update({ where: { id: req.params.id as string }, data });
+  const product = await prisma.product.update({ where: { id: req.params.id }, data });
   res.json(product);
 });
+
 
 router.delete("/:id", protect, adminOnly, async (req, res) => {
   await prisma.product.delete({ where: { id: req.params.id as string} });

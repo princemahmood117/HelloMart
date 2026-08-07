@@ -6,6 +6,13 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import HeroSlider from "@/components/HeroSlider";
 import FeaturedProducts from "@/components/FeaturedProducts";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import MarqueeSlider from "@/components/MarqueeSlider";
+import Footer from "@/components/Footer";
+
+
+
+
 
 export default function Home() {
   const [products, setProducts] = useState<any[]>([]);
@@ -16,8 +23,11 @@ export default function Home() {
 
   return (
     <main>
+      <MarqueeSlider></MarqueeSlider>
+      <WhatsAppButton />
       <HeroSlider />
       <FeaturedProducts products={products} />
+      <Footer></Footer>
     </main>
   );
 }

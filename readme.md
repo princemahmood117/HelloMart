@@ -34,28 +34,28 @@
 ## 📸 UI Screenshots
 
 ### 🏠 Home Page
-![Home Page](https://i.ibb.co.com/BH5JjPJm/home-Page.png)
+![Home Page](https://i.ibb.co.com/vCFypvWX/Home.png)
 
 > Landing page showing platform overview and navigation.
 
 ---
 
 ### 📢 All Products Page
-![All Products Page](https://i.ibb.co.com/Y7nYJy9T/all-Products.png)
+![All Products Page](https://i.ibb.co.com/6RNGvB3t/view-all.png)
 
 > Users can browse and view product details to order.
 
 ---
 
 ### 📄 User Order Details Page
-![Order Details Page](https://i.ibb.co.com/5zVMqPL/my-Orders.png)
+![Order Details Page](https://i.ibb.co.com/8gJfzHsb/orders2.png)
 
 > Real time delivery details shows if the product is being shipped or delivered.
 
 ---
 
 ### 📄 Admin Orders Page
-![Admin Order Page](https://i.ibb.co.com/L70YmJc/admin-Orders.png)
+![Admin Order Page](https://i.ibb.co.com/LdX80Yw5/order-history.png)
 
 > Admin monitors and manages the orders.
 

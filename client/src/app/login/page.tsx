@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
+import { ImSpinner9 } from "react-icons/im";
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -61,9 +62,10 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-brand-pink text-white py-3 rounded-full font-medium disabled:opacity-60"
+            className="w-full bg-red-950 hover:bg-red-800 transition duration-300 cursor-pointer text-white py-3 rounded-full font-medium disabled:opacity-60"
           >
-            {loading ? "Logging in..." : "Login"}
+            {/* {loading ? "Logging in..." : "Login"} */}
+            {loading ? <span className="flex justify-center text-center items-center gap-3"> <ImSpinner9 className="animate-spin" size={20} /> Logging in...</span> : "Login"}
           </button>
         </form>
 

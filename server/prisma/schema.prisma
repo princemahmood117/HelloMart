@@ -46,12 +46,29 @@ model User {
   createdAt DateTime @default(now())
 }
 
+// model Product {
+//   id          String   @id @default(uuid())
+//   name        String
+//   brand       String
+//   description String
+//   price       Float
+//   quantity    Int
+//   images      String[]
+//   benefits    String[]
+//   inStock     Boolean  @default(true)
+//   createdAt   DateTime @default(now())
+//   orderItems  OrderItem[]
+// }
+
+
 model Product {
   id          String   @id @default(uuid())
   name        String
   brand       String
   description String
-  price       Float
+  netWeight   String
+  price       Float    // original price (shown crossed-out)
+  offerPrice  Float    // discounted price (actual selling price)
   quantity    Int
   images      String[]
   benefits    String[]
@@ -59,6 +76,7 @@ model Product {
   createdAt   DateTime @default(now())
   orderItems  OrderItem[]
 }
+
 
 model Order {
   id            String      @id @default(uuid())

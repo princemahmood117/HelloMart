@@ -1,12 +1,21 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
-
+import {ImSpinner9} from "react-icons/im"
 
 export default function AddProductPage() {
-  const [form, setForm] = useState({ name: "", brand: "", description: "", price: "", quantity: "" });
+  const [form, setForm] = useState({
+    name: "",
+    brand: "",
+    description: "",
+    netWeight: "",
+    price: "",
+    offerPrice: "",
+    quantity: "",
+  });
   const [benefits, setBenefits] = useState<string[]>([""]);
   const [images, setImages] = useState<FileList | null>(null);
   const [saving, setSaving] = useState(false);
@@ -19,6 +28,10 @@ export default function AddProductPage() {
 
     if (!images || images.length !== 4) {
       setError("Please upload exactly 4 images.");
+      return;
+    }
+    if (Number(form.offerPrice) > Number(form.price)) {
+      setError("Offer price cannot be higher than the original price.");
       return;
     }
 
@@ -49,8 +62,25 @@ export default function AddProductPage() {
           onChange={(e) => setForm({ ...form, brand: e.target.value })} />
         <textarea placeholder="Description" required className="w-full border rounded-lg px-3 py-2"
           onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <input type="number" placeholder="Price" required className="w-full border rounded-lg px-3 py-2"
-          onChange={(e) => setForm({ ...form, price: e.target.value })} />
+
+        <input placeholder="Net Weight (e.g. 50g, 100ml)" required className="w-full border rounded-lg px-3 py-2"
+          onChange={(e) => setForm({ ...form, netWeight: e.target.value })} />
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="text-xs text-gray-500">Original Price</label>
+            <input type="number" step="0.01" placeholder="Original Price" required
+              className="w-full border rounded-lg px-3 py-2"
+              onChange={(e) => setForm({ ...form, price: e.target.value })} />
+          </div>
+          <div>
+            <label className="text-xs text-gray-500">Offer Price</label>
+            <input type="number" step="0.01" placeholder="Offer Price" required
+              className="w-full border rounded-lg px-3 py-2"
+              onChange={(e) => setForm({ ...form, offerPrice: e.target.value })} />
+          </div>
+        </div>
+
         <input type="number" placeholder="Quantity" required className="w-full border rounded-lg px-3 py-2"
           onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
 
@@ -81,10 +111,13 @@ export default function AddProductPage() {
 
         {error && <p className="text-red-500 text-sm">{error}</p>}
 
-        <button type="submit" disabled={saving} className="w-full bg-brand-pink text-white py-3 rounded-full font-medium disabled:opacity-60">
-          {saving ? "Adding..." : "Add Product"}
+        <button type="submit" disabled={saving} className="w-full bg-linear-to-r from-gray-800 to-red-700 hover:from-red-900 hover:to-black transition duration-300 cursor-pointer text-white py-3 rounded-full font-medium disabled:opacity-60 text-center items-center">
+          {/* {saving ? "Adding..." : "Add Product"} */}
+          {saving ? <span className="flex justify-center text-center items-center gap-3"> <ImSpinner9 className="animate-spin" size={20} />Adding...</span> : "Add Product"}
         </button>
       </form>
     </div>
   );
 }
+
+

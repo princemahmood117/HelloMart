@@ -22,6 +22,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (user && user.role !== "ADMIN") router.push("/");
   }, [user, router]);
 
+
   return (
     <div className="flex min-h-screen">
       <aside className="w-60 border-r bg-white shrink-0 py-8 px-4 space-y-2">
@@ -31,7 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             key={href}
             href={href}
             className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium ${
-              pathname === href ? "bg-brand-pink/10 text-brand-pink" : "text-gray-600 hover:bg-gray-50"
+              pathname === href ? "bg-gradient-to-r from-gray-800 to-red-700 text-white" : "text-gray-800 font-semibold hover:bg-gray-50"
             }`}
           >
             <Icon className="w-4 h-4" />

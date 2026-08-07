@@ -5,10 +5,11 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
+import { ImSpinner9 } from "react-icons/im";
 
 
 export default function RegisterPage() {
-  const [form, setForm] = useState({ fullName: "", age: "", email: "", password: "" });
+  const [form, setForm] = useState({ fullName: "", phone: "", email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -18,7 +19,7 @@ export default function RegisterPage() {
     setError("");
     setLoading(true);
     try {
-      await api.post("/auth/register", { ...form, age: Number(form.age) });
+      await api.post("/auth/register", { ...form, phone: Number(form.phone) });
       router.push("/login");
     } catch (err: any) {
       setError(err.response?.data?.message ?? "Registration failed");
@@ -40,8 +41,8 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <input placeholder="Full Name" required className="w-full border rounded-lg px-3 py-2"
             onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
-          <input type="number" placeholder="Age" required className="w-full border rounded-lg px-3 py-2"
-            onChange={(e) => setForm({ ...form, age: e.target.value })} />
+          <input type="number" placeholder="Phone" required className="w-full border rounded-lg px-3 py-2"
+            onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           <input type="email" placeholder="Email" required className="w-full border rounded-lg px-3 py-2"
             onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <input type="password" placeholder="Password" required className="w-full border rounded-lg px-3 py-2"
@@ -50,14 +51,15 @@ export default function RegisterPage() {
           {error && <p className="text-red-500 text-sm">{error}</p>}
 
           <button type="submit" disabled={loading}
-            className="w-full bg-brand-pink text-white py-3 rounded-full font-medium disabled:opacity-60">
-            {loading ? "Creating account..." : "Register"}
+            className="w-full bg-red-950 hover:bg-red-800 transition duration-300 cursor-pointer text-white py-3 rounded-full font-medium disabled:opacity-60">
+            {/* {loading ? "Creating account..." : "Register"} */}
+            {loading ? <span className="flex justify-center text-center items-center gap-3"> <ImSpinner9 className="animate-spin" size={20} /> Creating account...</span> : "Register"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500">
           Already have an account?{" "}
-          <Link href="/login" className="text-brand-pink font-medium">Login</Link>
+          <Link href="/login" className="text-blue-700 font-medium">Login</Link>
         </p>
       </div>
     </motion.div>

@@ -10,9 +10,19 @@ const router = Router();
 
 router.post("/", protect, async (req: AuthRequest, res) => {
   const { fullName, phone, email, location, items } = req.body;
-  // items: [{ productId, quantity, price }]
 
-  const totalPrice = items.reduce((sum: number, i: any) => sum + i.price * i.quantity, 0);
+  // Re-fetch real prices from DB instead of trusting client-sent prices
+  const productIds = items.map((i: any) => i.productId);
+  const products = await prisma.product.findMany({ where: { id: { in: productIds } } });
+  const priceMap = new Map(products.map((p) => [p.id, p.offerPrice]));
+
+  const itemsWithRealPrice = items.map((i: any) => ({
+    productId: i.productId,
+    quantity: i.quantity,
+    price: priceMap.get(i.productId) ?? 0,
+  }));
+
+  const totalPrice = itemsWithRealPrice.reduce((sum: number, i: any) => sum + i.price * i.quantity, 0);
 
   const order = await prisma.order.create({
     data: {
@@ -22,14 +32,41 @@ router.post("/", protect, async (req: AuthRequest, res) => {
       email,
       location,
       totalPrice,
-      items: { create: items.map((i: any) => ({ productId: i.productId, quantity: i.quantity, price: i.price })) },
+      items: { create: itemsWithRealPrice },
     },
     include: { items: { include: { product: true } } },
   });
 
-  sendOrderEmail(email, fullName, order.items[0]?.product.name ?? "your item", order.items[0]?.productId ?? "");
+  await sendOrderEmail(email, fullName, order.items[0]?.product.name ?? "your item", order.items[0]?.productId ?? "");
   res.status(201).json(order);
 });
+
+
+
+// router.post("/", protect, async (req: AuthRequest, res) => {
+//   const { fullName, phone, email, location, items } = req.body;
+//   // items: [{ productId, quantity, price }]
+
+//   const totalPrice = items.reduce((sum: number, i: any) => sum + i.price * i.quantity, 0);
+
+//   const order = await prisma.order.create({
+//     data: {
+//       userId: req.user!.id,
+//       fullName,
+//       phone,
+//       email,
+//       location,
+//       totalPrice,
+//       items: { create: items.map((i: any) => ({ productId: i.productId, quantity: i.quantity, price: i.price })) },
+//     },
+//     include: { items: { include: { product: true } } },
+//   });
+
+//   sendOrderEmail(email, fullName, order.items[0]?.product.name ?? "your item", order.items[0]?.productId ?? "");
+//   res.status(201).json(order);
+// });
+
+
 
 // router.get("/mine", protect, async (req: AuthRequest, res) => {
 //   const orders = await prisma.order.findMany({
@@ -39,6 +76,8 @@ router.post("/", protect, async (req: AuthRequest, res) => {
 //   });
 //   res.json(orders);
 // });
+
+
 
 router.get("/mine", protect, async (req: AuthRequest, res) => {
   const { confirmed } = req.query;
@@ -53,6 +92,8 @@ router.get("/mine", protect, async (req: AuthRequest, res) => {
   });
   res.json(orders);
 });
+
+
 
 // router.delete("/:id", protect, async (req: AuthRequest, res) => {
 //   const order = await prisma.order.findUnique({ where: { id: req.params.id as string } });
