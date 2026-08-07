@@ -110,7 +110,7 @@ router.put("/:id", protect, adminOnly, upload.array("images", 4), async (req, re
   if (benefits) data.benefits = Array.isArray(benefits) ? benefits : [benefits];
   if (files?.length) data.images = files.map((f) => f.path);
 
-  const product = await prisma.product.update({ where: { id: req.params.id }, data });
+  const product = await prisma.product.update({ where: { id: req.params.id as string }, data });
   res.json(product);
 });
 
