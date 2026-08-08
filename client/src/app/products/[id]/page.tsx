@@ -27,16 +27,16 @@ export default function ProductDetails() {
   if (!product) return null;
 
   return (
-    <div className="container max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-10">
+    <div className="container max-w-7xl mx-auto px-3 py-10 grid md:grid-cols-2 gap-10">
       <div>        
         <ImageMagnifier src={mainImg} alt={product.name} />
 
-        <div className="flex gap-1 md:gap-3 mt-4 ml-20 md:ml-34">
+        <div className="flex gap-1 md:gap-3 mt-4 ml-6 md:ml-20 lg:ml-34">
           {product.images.slice(0, 4).map((img: string) => (
             <button
               key={img}
               onClick={() => setMainImg(img)}
-              className="relative w-24 h-24 rounded-lg overflow-hidden shadow-md bg-gray-50 cursor-pointer"
+              className="relative w-20.5 h-20.5 rounded-lg overflow-hidden shadow-md bg-gray-50 cursor-pointer"
             >
               <Image src={img} alt="sub" fill className="object-contain" />
             </button>
