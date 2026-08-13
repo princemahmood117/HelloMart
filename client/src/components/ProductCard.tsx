@@ -11,7 +11,7 @@ export default function ProductCard({ product }: { product: any }) {
       <div className="p-4 space-y-1">
         <p className="font-medium">{product.name}</p>
         <p className="text-sm text-gray-500">{product.brand}</p>
-        <p className="text-xs text-gray-400">Net Wt: {product.netWeight}</p>
+        <p className="text-xs text-gray-400">Net Wt: {product.netWeight} gm</p>
 
         <div className="flex justify-between items-end pt-1">
           <div>
