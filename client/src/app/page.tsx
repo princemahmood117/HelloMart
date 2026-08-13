@@ -27,7 +27,7 @@ export default function Home() {
       <WhatsAppButton />
       <HeroSlider />
       <FeaturedProducts products={products} />
-      <Footer></Footer>
+      
     </main>
   );
 }
